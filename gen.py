@@ -885,6 +885,7 @@ shop = f"""
 <div class="shop-field"><label>Player name</label><input name="player_name" required></div>
 <div class="shop-field"><label>Initials</label><input name="player_initials" maxlength="4" placeholder="e.g. JG" required></div>
 </div>
+<div class="shop-field"><label>Colourway</label><select name="colourway" required><option value="">Choose colourway</option><option value="Pink / Black">Pink / Black</option><option value="Grey / Pink">Grey / Pink</option><option value="Black / White">Black / White</option></select></div>
 <div class="shop-field"><label>Age group</label><select name="age_group" required onchange="this.form.dataset.ageGroup=this.value"><option value="">Youth or Adult?</option><option value="youth">Youth (£35)</option><option value="adult">Adult (£40)</option></select></div>
 <div class="shop-field"><label>Top size</label><select name="top_size" required><option value="">Choose size</option><option>XS Youth</option><option>S Youth</option><option>M Youth</option><option>L Youth</option><option>XL Youth</option><option>S Mens</option><option>M Mens</option><option>L Mens</option><option>XL Mens</option></select></div>
 <div class="shop-field"><label>Shorts size</label><select name="shorts_size" required><option value="">Choose size</option><option>XS Youth</option><option>S Youth</option><option>M Youth</option><option>L Youth</option><option>XL Youth</option><option>S Mens</option><option>M Mens</option><option>L Mens</option><option>XL Mens</option></select></div>
@@ -914,6 +915,7 @@ shop = f"""
 <div class="shop-field"><label>Player name</label><input name="player_name" required></div>
 <div class="shop-field"><label>Initials</label><input name="player_initials" maxlength="4" placeholder="e.g. JG" required></div>
 </div>
+<div class="shop-field"><label>Colourway</label><select name="colourway" required><option value="">Choose colourway</option><option value="Pink / Black">Pink / Black</option><option value="Grey / Pink">Grey / Pink</option><option value="Black / White">Black / White</option></select></div>
 <div class="shop-field"><label>Age group</label><select name="age_group" required onchange="this.form.dataset.ageGroup=this.value"><option value="">Youth or Adult?</option><option value="youth">Youth (£65)</option><option value="adult">Adult (£75)</option></select></div>
 <div class="shop-field"><label>Top size</label><select name="top_size" required><option value="">Choose size</option><option>XS Youth</option><option>S Youth</option><option>M Youth</option><option>L Youth</option><option>XL Youth</option><option>S Mens</option><option>M Mens</option><option>L Mens</option><option>XL Mens</option></select></div>
 <div class="shop-field"><label>Shorts size</label><select name="shorts_size" required><option value="">Choose size</option><option>XS Youth</option><option>S Youth</option><option>M Youth</option><option>L Youth</option><option>XL Youth</option><option>S Mens</option><option>M Mens</option><option>L Mens</option><option>XL Mens</option></select></div>
@@ -944,6 +946,7 @@ shop = f"""
 <div class="shop-field"><label>Player name</label><input name="player_name" required></div>
 <div class="shop-field"><label>Initials</label><input name="player_initials" maxlength="4" placeholder="e.g. JG" required></div>
 </div>
+<div class="shop-field"><label>Colourway</label><select name="colourway" required><option value="">Choose colourway</option><option value="Pink / Black">Pink / Black</option><option value="Grey / Pink">Grey / Pink</option><option value="Black / White">Black / White</option></select></div>
 <div class="shop-field"><label>Age group</label><select name="age_group" required onchange="this.form.dataset.ageGroup=this.value"><option value="">Youth or Adult?</option><option value="youth">Youth (£20)</option><option value="adult">Adult (£25)</option></select></div>
 <div class="shop-field"><label>Top size</label><select name="top_size" required><option value="">Choose size</option><option>XS Youth</option><option>S Youth</option><option>M Youth</option><option>L Youth</option><option>XL Youth</option><option>S Mens</option><option>M Mens</option><option>L Mens</option><option>XL Mens</option></select></div>
 <div style="display:none"><input name="hp_field" tabindex="-1" autocomplete="off"></div>
@@ -971,6 +974,7 @@ shop = f"""
 <div class="shop-field"><label>Player name</label><input name="player_name" required></div>
 <div class="shop-field"><label>Initials</label><input name="player_initials" maxlength="4" placeholder="e.g. JG" required></div>
 </div>
+<div class="shop-field"><label>Colourway</label><select name="colourway" required><option value="">Choose colourway</option><option value="Pink / Black">Pink / Black</option><option value="Grey / Pink">Grey / Pink</option><option value="Black / White">Black / White</option></select></div>
 <div class="shop-field"><label>Age group</label><select name="age_group" required onchange="this.form.dataset.ageGroup=this.value"><option value="">Youth or Adult?</option><option value="youth">Youth (£35)</option><option value="adult">Adult (£40)</option></select></div>
 <div class="shop-field"><label>Jacket size</label><select name="jacket_size" required><option value="">Choose size</option><option>XS Youth</option><option>S Youth</option><option>M Youth</option><option>L Youth</option><option>XL Youth</option><option>S Mens</option><option>M Mens</option><option>L Mens</option><option>XL Mens</option></select></div>
 <div style="display:none"><input name="hp_field" tabindex="-1" autocomplete="off"></div>
@@ -990,46 +994,49 @@ shop = f"""
 
 
 SHOP_JS = """<script>
-function swapImg(dot, imgId) {{{{
-  dot.parentElement.querySelectorAll('.shop-dot').forEach(function(d) {{{{ d.classList.remove('active'); }}}});
+function swapImg(dot, imgId) {
+  dot.parentElement.querySelectorAll('.shop-dot').forEach(function(d) { d.classList.remove('active'); });
   dot.classList.add('active');
-  document.getElementById(imgId).src = 'img/' + dot.dataset.imgs;
-}}}}
-(function () {{{{
+  var imgPath = dot.dataset.imgs;
+  document.getElementById(imgId).src = imgPath;
+}
+(function () {
   var now = new Date(), d = now.getDate();
   var w = document.getElementById('shop-window');
-  if (w) {{{{
-    if (d >= 1 && d <= 6) {{{{
+  if (w) {
+    if (d >= 1 && d <= 6) {
       w.className = 'shop-window';
       w.innerHTML = '<strong>Orders are open!</strong> Place your order by the 6th and we will get it to you as soon as possible.';
-    }}}} else {{{{
+    } else {
       w.className = 'shop-window closed';
       w.innerHTML = '<strong>Orders open on the 1st of each month.</strong> You can still order now and it will be processed when the window opens.';
-    }}}}
-  }}}}
-  document.querySelectorAll('form.shop-form').forEach(function (f) {{{{
-    f.addEventListener('submit', function (e) {{{{
+    }
+  }
+  document.querySelectorAll('form.shop-form').forEach(function (f) {
+    f.addEventListener('submit', function (e) {
       e.preventDefault();
       var ok = f.querySelector('.shop-notice.ok'), bad = f.querySelector('.shop-notice.bad'), btn = f.querySelector('button[type=submit]');
       ok.style.display = 'none'; bad.style.display = 'none';
       if (f.hp_field && f.hp_field.value) return;
-      if (!f.parent_name.value.trim() || !f.email.value.trim() || !f.player_name.value.trim()) {{{{
+      if (!f.parent_name.value.trim() || !f.email.value.trim() || !f.player_name.value.trim()) {
         bad.textContent = 'Please fill in your name, email and player name.'; bad.style.display = 'block'; return;
-      }}}}
-      if (!f.age_group.value) {{{{
+      }
+      if (!f.age_group.value) {
         bad.textContent = 'Please choose Youth or Adult.'; bad.style.display = 'block'; return;
-      }}}}
+      }
+      if (!f.colourway.value) {
+        bad.textContent = 'Please choose a colourway.'; bad.style.display = 'block'; return;
+      }
       var selects = f.querySelectorAll('select[name$=_size]');
       var allSized = true;
-      selects.forEach(function(s) {{{{ if (!s.value) allSized = false; }}}});
-      if (!allSized) {{{{
+      selects.forEach(function(s) { if (!s.value) allSized = false; });
+      if (!allSized) {
         bad.textContent = 'Please choose a size for each item.'; bad.style.display = 'block'; return;
-      }}}}
-      var colourDot = f.closest('.shop-card').querySelector('.shop-dot.active');
-      var colourway = colourDot ? colourDot.dataset.c.replace('-', ' / ') : '';
-      var sizes = {{}};
-      selects.forEach(function(s) {{{{ sizes[s.name] = s.value; }}}});
-      var data = {{{{
+      }
+      var colourway = f.colourway.value;
+      var sizes = {};
+      selects.forEach(function(s) { sizes[s.name] = s.value; });
+      var data = {
         parent_name: f.parent_name.value.trim(),
         email: f.email.value.trim(),
         player_name: f.player_name.value.trim(),
@@ -1042,29 +1049,29 @@ function swapImg(dot, imgId) {{{{
         socks_size: sizes.socks_size || '',
         zip_size: sizes.zip_size || '',
         jacket_size: sizes.jacket_size || ''
-      }}}};
+      };
       btn.disabled = true; btn.textContent = 'Processing...';
       var payLink = f.age_group.value === 'youth' ? f.dataset.youthLink : f.dataset.adultLink;
       window.open(payLink, '_blank');
-      fetch('https://app.windmill.dev/api/r/player-performance/shop/order', {{{{
+      fetch('https://app.windmill.dev/api/r/player-performance/shop/order', {
         method: 'POST',
-        headers: {{{{ 'content-type': 'application/json' }}}},
+        headers: { 'content-type': 'application/json' },
         body: JSON.stringify(data)
-      }}}})
-      .then(function (r) {{{{
+      })
+      .then(function (r) {
         ok.textContent = 'Order placed! Payment page opened.';
         ok.style.display = 'block';
         f.reset();
-      }}}})
-      .catch(function () {{{{
+      })
+      .catch(function () {
         ok.textContent = 'Order placed! Payment page opened.';
         ok.style.display = 'block';
         f.reset();
-      }}}})
-      .then(function () {{{{ btn.disabled = false; btn.textContent = 'Order \\u0026 pay'; }}}});
-    }}}});
-  }}}});
-}}}})();
+      })
+      .then(function () { btn.disabled = false; btn.textContent = 'Order & pay'; });
+    });
+  });
+})();
 </script>"""
 page("shop.html", "Club Shop | Player Performance", "Official Player Performance training kit. Tops, shorts, socks, quarter zips and rain jackets in three colourways.",
      shop + SHOP_JS, SHOP_CSS)
