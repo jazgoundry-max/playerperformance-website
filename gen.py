@@ -868,6 +868,7 @@ shop = f"""
 <h3>Training Kit</h3>
 <p class="shop-price">Youth £35 / Adult £40</p>
 <p>Top, shorts and socks in your chosen colourway.</p>
+<p style="margin:8px 0 0;font-size:13px;"><a href="https://square.link/u/UejR0zmH" target="_blank" class="btn btn-pink btn-sm" style="margin-right:8px;">Pay Youth £35</a><a href="https://square.link/u/mdkwrKji" target="_blank" class="btn btn-line btn-sm">Pay Adult £40</a></p>
 <div class="shop-dots">
 <span class="shop-dot active" data-c="pink-black" data-imgs="top-pink-black.jpg" onclick="swapImg(this,'img-kit')"></span>
 <span class="shop-dot" data-c="grey-pink" data-imgs="top-grey-pink.jpg" onclick="swapImg(this,'img-kit')"></span>
@@ -880,6 +881,7 @@ shop = f"""
 <h3>Training Kit+</h3>
 <p class="shop-price">Youth £65 / Adult £75</p>
 <p>Top, shorts, socks and 1/4 zip in your chosen colourway.</p>
+<p style="margin:8px 0 0;font-size:13px;"><a href="https://square.link/u/9LWSMPFg" target="_blank" class="btn btn-pink btn-sm" style="margin-right:8px;">Pay Youth £65</a><a href="https://square.link/u/70tYZEPJ" target="_blank" class="btn btn-line btn-sm">Pay Adult £75</a></p>
 <div class="shop-dots">
 <span class="shop-dot active" data-c="pink-black" data-imgs="top-pink-black.jpg" onclick="swapImg(this,'img-kitplus')"></span>
 <span class="shop-dot" data-c="grey-pink" data-imgs="top-grey-pink.jpg" onclick="swapImg(this,'img-kitplus')"></span>
@@ -892,6 +894,7 @@ shop = f"""
 <h3>Training Top</h3>
 <p class="shop-price">Youth £20 / Adult £25</p>
 <p>Training top on its own in your chosen colourway.</p>
+<p style="margin:8px 0 0;font-size:13px;"><a href="https://square.link/u/Fnhmox0A" target="_blank" class="btn btn-pink btn-sm" style="margin-right:8px;">Pay Youth £20</a><a href="https://square.link/u/nqoJvt7D" target="_blank" class="btn btn-line btn-sm">Pay Adult £25</a></p>
 <div class="shop-dots">
 <span class="shop-dot active" data-c="pink-black" data-imgs="top-pink-black.jpg" onclick="swapImg(this,'img-top')"></span>
 <span class="shop-dot" data-c="grey-pink" data-imgs="top-grey-pink.jpg" onclick="swapImg(this,'img-top')"></span>
@@ -904,6 +907,7 @@ shop = f"""
 <h3>Rain Jacket</h3>
 <p class="shop-price">Youth £35 / Adult £40</p>
 <p>Lightweight rain jacket in your chosen colourway.</p>
+<p style="margin:8px 0 0;font-size:13px;"><a href="https://square.link/u/Jb23YY4K" target="_blank" class="btn btn-pink btn-sm" style="margin-right:8px;">Pay Youth £35</a><a href="https://square.link/u/5895ok8u" target="_blank" class="btn btn-line btn-sm">Pay Adult £40</a></p>
 <div class="shop-dots">
 <span class="shop-dot active" data-c="pink-black" data-imgs="jacket-pink-black.jpg" onclick="swapImg(this,'img-jacket')"></span>
 <span class="shop-dot" data-c="grey-pink" data-imgs="jacket-grey-pink.jpg" onclick="swapImg(this,'img-jacket')"></span>
