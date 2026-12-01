@@ -1045,21 +1045,20 @@ function swapImg(dot, imgId) {{{{
       }}}};
       btn.disabled = true; btn.textContent = 'Processing...';
       var payLink = f.age_group.value === 'youth' ? f.dataset.youthLink : f.dataset.adultLink;
+      window.open(payLink, '_blank');
       fetch('https://app.windmill.dev/api/r/player-performance/shop/order', {{{{
         method: 'POST',
         headers: {{{{ 'content-type': 'application/json' }}}},
         body: JSON.stringify(data)
       }}}})
       .then(function (r) {{{{
-        ok.textContent = 'Order placed! Taking you to pay now...';
+        ok.textContent = 'Order placed! Payment page opened.';
         ok.style.display = 'block';
-        setTimeout(function() {{{{ window.open(payLink, '_blank'); }}}}, 800);
         f.reset();
       }}}})
       .catch(function () {{{{
-        ok.textContent = 'Order placed! Taking you to pay now...';
+        ok.textContent = 'Order placed! Payment page opened.';
         ok.style.display = 'block';
-        setTimeout(function() {{{{ window.open(payLink, '_blank'); }}}}, 800);
         f.reset();
       }}}})
       .then(function () {{{{ btn.disabled = false; btn.textContent = 'Order \\u0026 pay'; }}}});
