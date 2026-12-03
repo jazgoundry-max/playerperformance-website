@@ -32,6 +32,28 @@ def todo(text="Placeholder: tell Claude what this should say"):
     return ""
 
 
+AVAIL_JS = """<style>.avail{display:contents}</style>
+<script>
+(function () {
+  var els = document.querySelectorAll('[data-avail]');
+  if (!els.length || !window.fetch) return;
+  var SL = {'1': '1 space left', '2': '2 spaces left', '3': '3 spaces left', 'open': 'Spaces available'};
+  var CL = {soon: 'Dates coming soon', open: 'Booking open', few: 'Few spaces left', full: 'Full'};
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]; }); }
+  fetch('__PORTAL__/api/public/website-availability', {cache: 'no-store'}).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
+    var st = (d && d.statuses) || {};
+    els.forEach(function (el) {
+      var s = st[el.dataset.avail]; if (!s) return;
+      if (el.tagName === 'P') { if (CL[s]) el.textContent = CL[s]; return; }
+      var g = el.dataset.label || '';
+      if (s === 'full') el.innerHTML = '<button type="button" class="pill full js-full" data-group="' + esc(g) + '" aria-label="' + esc(g) + ' is full. Join the waiting list">Full</button>';
+      else if (SL[s]) el.innerHTML = '<a class="pill ' + (s === 'open' ? 'open' : 'few') + ' pill-book" href="contact.html?group=' + encodeURIComponent(g) + '" aria-label="Book ' + esc(g) + ': ' + SL[s] + '">' + SL[s] + ' · Book</a>';
+    });
+  }).catch(function () {});
+})();
+</script>""".replace("__PORTAL__", PORTAL)
+
+
 def page(file, title, desc, body, extra_head=""):
     nav = "".join(f'<a href="{f}"{" aria-current=\"page\"" if f == file else ""}>{n}</a>' for f, n in NAV)
     foot_links = "".join(f'<a href="{f}">{n}</a>' for f, n in NAV[1:4])
@@ -101,7 +123,7 @@ def page(file, title, desc, body, extra_head=""):
     tabs.forEach(function (t) {{ t.addEventListener('click', function () {{ showTab(t.id.slice(4)); }}); }});
     if (tabs.length && /^#tt-(debdale|goalkeeping)$/.test(location.hash)) showTab(location.hash.slice(4));
     var fd = document.querySelector('.full-dialog');
-    document.querySelectorAll('.js-full').forEach(function (b) {{ b.addEventListener('click', function () {{ if (!fd) return; var g = b.dataset.group; fd.querySelector('.full-group').textContent = g; fd.querySelector('.full-link').href = 'contact.html?waitlist=1&group=' + encodeURIComponent(g); fd.showModal(); }}); }});
+    document.addEventListener('click', function (e) {{ var b = e.target.closest && e.target.closest('.js-full'); if (!b || !fd) return; var g = b.dataset.group; fd.querySelector('.full-group').textContent = g; fd.querySelector('.full-link').href = 'contact.html?waitlist=1&group=' + encodeURIComponent(g); fd.showModal(); }});
     if (fd) {{ fd.querySelector('.full-close').addEventListener('click', function () {{ fd.close(); }}); fd.addEventListener('click', function (e) {{ if (e.target === fd) fd.close(); }}); }}
     var qs = new URLSearchParams(location.search), grp = qs.get('group'), form = document.querySelector('.form');
     if (form && grp) {{
@@ -116,6 +138,7 @@ def page(file, title, desc, body, extra_head=""):
     if (dlg) dlg.addEventListener('click', function () {{ dlg.close(); }});
   }})();
 </script>
+{AVAIL_JS}
 </body>
 </html>
 """
@@ -240,7 +263,16 @@ def status(s):
     return (s, LABEL[s])
 
 
-def slot_rows(slots, where=""):
+def start_key(t):
+    s = t.split("–")[0]
+    hh, _, mm = s.partition(":")
+    h = int(hh)
+    if h < 12:
+        h += 12
+    return f"{h:02d}{int(mm or 0):02d}"
+
+
+def slot_rows(slots, where="", key=""):
     from urllib.parse import quote
     out = ""
     for t, g, n, s in slots:
@@ -251,7 +283,8 @@ def slot_rows(slots, where=""):
             btn = f'<button type="button" class="pill full js-full" data-group="{html.escape(label)}" aria-label="{html.escape(label)} is full. Join the waiting list">Full</button>'
         else:
             btn = f'<a class="pill {cls} pill-book" href="contact.html?group={q}" aria-label="Book {html.escape(label)}: {lab}">{lab} · Book</a>'
-        out += f'<div class="slot"><span class="time">{t}</span><span class="group">{g}{f"<small>{n}</small>" if n else ""}</span>{btn}</div>'
+        wrap = f'<span class="avail" data-avail="{key}-{start_key(t)}" data-label="{html.escape(label)}">{btn}</span>' if key else btn
+        out += f'<div class="slot"><span class="time">{t}</span><span class="group">{g}{f"<small>{n}</small>" if n else ""}</span>{wrap}</div>'
     return out
 
 
@@ -264,12 +297,12 @@ for d, slots in TT.items():
         note_html = f'<div class="day-note"><div>{note[0]}<small>{note[1]}</small></div><a class="btn btn-pink btn-sm arrow" href="contact.html?group={nq}">Contact us </a></div>'
     else:
         note_html = ""
-    hq += f'<div class="day"><h3>{d}</h3><div class="day-sub">{DAY_SUB[d]}</div>{slot_rows(slots, f"{d} (PP HQ)")}{note_html}</div>'
+    hq += f'<div class="day"><h3>{d}</h3><div class="day-sub">{DAY_SUB[d]}</div>{slot_rows(slots, f"{d} (PP HQ)", "hq-" + d[:3].lower())}{note_html}</div>'
 hq += '</div>'
 deb_head = '<div class="venue-head"><h3>Debdale Park Sports Club</h3><p>Mansfield Woodhouse, NG19 7NS · Fridays</p></div>'
 deb_panels = []
 for title, slots in DEBDALE:
-    deb_panels.append(deb_head + f'<div class="days"><div class="day"><h3>Friday</h3><div class="day-sub">{title}</div>{slot_rows(slots, "Friday (Debdale)" + (" Goalkeeping" if "Goalkeeping" in title else ""))}</div></div>')
+    deb_panels.append(deb_head + f'<div class="days"><div class="day"><h3>Friday</h3><div class="day-sub">{title}</div>{slot_rows(slots, "Friday (Debdale)" + (" Goalkeeping" if "Goalkeeping" in title else ""), "gk-fri" if "Goalkeeping" in title else "deb-fri")}</div></div>')
 TABS = [("hq", "PP HQ", hq), ("debdale", "Debdale group sessions", deb_panels[0]), ("goalkeeping", "Debdale goalkeeping", deb_panels[1])]
 days = '<div class="tt-tabs" role="tablist" aria-label="Choose a venue">' + "".join(
     f'<button type="button" role="tab" id="tab-{k}" aria-controls="tt-{k}" aria-selected="{"true" if n == 0 else "false"}" class="tt-tab">{lab}</button>'
@@ -306,7 +339,6 @@ groups = f"""
 
 <section class="white" id="timetable"><div class="wrap">
   <div class="section-head"><div><p class="eyebrow">This term</p><h2>Timetable</h2></div><p class="lead">Spaces go quickly. Once your child is signed up, you'll manage everything in the parent portal.</p></div>
-  {todo("When live, spaces update automatically from the portal")}
   <div class="legend"><span class="pill full">Full</span><span class="pill few">1 space left</span><span class="pill open">Spaces available</span></div>
   {days}
 </div></section>
@@ -410,8 +442,8 @@ camps = f"""
 <section class="white" id="dates"><div class="wrap"><div class="section-head"><div><p class="eyebrow">Coming up</p><h2>Camp dates</h2></div></div>
 {todo("Placeholder: send Claude your next camp dates and prices")}
 <div class="grid g2">
-  <div class="card"><h3>February half term</h3><p>Dates coming soon</p><a class="btn btn-line btn-sm arrow" href="contact.html">Register interest </a></div>
-  <div class="card"><h3>Easter camp</h3><p>Dates coming soon</p><a class="btn btn-line btn-sm arrow" href="contact.html">Register interest </a></div>
+  <div class="card"><h3>February half term</h3><p data-avail="camp-feb">Dates coming soon</p><a class="btn btn-line btn-sm arrow" href="contact.html">Register interest </a></div>
+  <div class="card"><h3>Easter camp</h3><p data-avail="camp-easter">Dates coming soon</p><a class="btn btn-line btn-sm arrow" href="contact.html">Register interest </a></div>
 </div></div></section>
 {cta_band("Don't miss a camp", "Camps fill up fast. Register your interest and we'll tell you first.")}
 """
