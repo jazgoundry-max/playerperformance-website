@@ -855,6 +855,16 @@ SHOP_CSS = """<style>
   .shop-toggle:checked + .shop-order-form { max-height:600px; }
   .shop-expand { display:block; width:100%; text-align:center; padding:10px; font-weight:600; cursor:pointer; color:#FA0059; border:2px solid #FA0059; border-radius:6px; font-size:14px; margin-top:10px; }
   .shop-toggle:checked ~ .shop-expand { display:none; }
+  .size-help { background:#fff; border:1px solid #E3E1DD; border-radius:10px; margin:0 0 24px; }
+  .size-help summary { cursor:pointer; padding:14px 18px; font-weight:600; list-style:none; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; min-height:44px; align-items:center; }
+  .size-help summary::-webkit-details-marker { display:none; }
+  .size-help summary span { color:#C70046; text-decoration:underline; }
+  .size-help[open] summary span { text-decoration:none; }
+  .size-chart-img { display:block; padding:0 18px; }
+  .size-chart-img img { display:block; width:100%; height:auto; border-radius:6px; }
+  .size-note { margin:12px 18px 18px; font-size:14px; color:#5C5B63; }
+  .size-mini { margin:0 0 8px; font-size:13px; }
+  .size-mini a { color:#C70046; font-weight:600; }
 </style>"""
 
 
@@ -864,6 +874,11 @@ shop = f"""
 
 <section class="section bg-paper"><div class="wrap">
 <div id="shop-window"></div>
+<details class="size-help" id="size-help">
+<summary>Not sure on sizing? <span>View the size chart</span></summary>
+<a href="img/size-chart.webp" target="_blank" rel="noopener" class="size-chart-img"><img src="img/size-chart.webp" alt="Size chart for kids and adult training kit: chest, length and height for each size, and shorts length" loading="lazy" width="1200" height="796"></a>
+<p class="size-note">Measure a top that fits well and compare it with the chart. All measurements are in inches. Tap the chart to open it full size. Still not sure? Message Jaz on 07955 722914.</p>
+</details>
 
 <div class="shop-grid">
 
@@ -886,6 +901,7 @@ shop = f"""
 <div class="shop-field"><label>Initials</label><input name="player_initials" maxlength="4" placeholder="e.g. JG" required></div>
 </div>
 <div class="shop-field"><label>Colourway</label><select name="colourway" required><option value="">Choose colourway</option><option value="Pink / Black">Pink / Black</option><option value="Grey / Pink">Grey / Pink</option><option value="Black / White">Black / White</option></select></div>
+<p class="size-mini"><a href="#size-help" onclick="document.getElementById('size-help').open=true">Not sure on sizing? See the size chart</a></p>
 <div class="shop-field"><label>Age group</label><select name="age_group" required onchange="this.form.dataset.ageGroup=this.value"><option value="">Youth or Adult?</option><option value="youth">Youth (£35)</option><option value="adult">Adult (£40)</option></select></div>
 <div class="shop-field"><label>Top size</label><select name="top_size" required><option value="">Choose size</option><option>XS Youth</option><option>S Youth</option><option>M Youth</option><option>L Youth</option><option>XL Youth</option><option>S Mens</option><option>M Mens</option><option>L Mens</option><option>XL Mens</option></select></div>
 <div class="shop-field"><label>Shorts size</label><select name="shorts_size" required><option value="">Choose size</option><option>XS Youth</option><option>S Youth</option><option>M Youth</option><option>L Youth</option><option>XL Youth</option><option>S Mens</option><option>M Mens</option><option>L Mens</option><option>XL Mens</option></select></div>
@@ -916,6 +932,7 @@ shop = f"""
 <div class="shop-field"><label>Initials</label><input name="player_initials" maxlength="4" placeholder="e.g. JG" required></div>
 </div>
 <div class="shop-field"><label>Colourway</label><select name="colourway" required><option value="">Choose colourway</option><option value="Pink / Black">Pink / Black</option><option value="Grey / Pink">Grey / Pink</option><option value="Black / White">Black / White</option></select></div>
+<p class="size-mini"><a href="#size-help" onclick="document.getElementById('size-help').open=true">Not sure on sizing? See the size chart</a></p>
 <div class="shop-field"><label>Age group</label><select name="age_group" required onchange="this.form.dataset.ageGroup=this.value"><option value="">Youth or Adult?</option><option value="youth">Youth (£65)</option><option value="adult">Adult (£75)</option></select></div>
 <div class="shop-field"><label>Top size</label><select name="top_size" required><option value="">Choose size</option><option>XS Youth</option><option>S Youth</option><option>M Youth</option><option>L Youth</option><option>XL Youth</option><option>S Mens</option><option>M Mens</option><option>L Mens</option><option>XL Mens</option></select></div>
 <div class="shop-field"><label>Shorts size</label><select name="shorts_size" required><option value="">Choose size</option><option>XS Youth</option><option>S Youth</option><option>M Youth</option><option>L Youth</option><option>XL Youth</option><option>S Mens</option><option>M Mens</option><option>L Mens</option><option>XL Mens</option></select></div>
@@ -947,6 +964,7 @@ shop = f"""
 <div class="shop-field"><label>Initials</label><input name="player_initials" maxlength="4" placeholder="e.g. JG" required></div>
 </div>
 <div class="shop-field"><label>Colourway</label><select name="colourway" required><option value="">Choose colourway</option><option value="Pink / Black">Pink / Black</option><option value="Grey / Pink">Grey / Pink</option><option value="Black / White">Black / White</option></select></div>
+<p class="size-mini"><a href="#size-help" onclick="document.getElementById('size-help').open=true">Not sure on sizing? See the size chart</a></p>
 <div class="shop-field"><label>Age group</label><select name="age_group" required onchange="this.form.dataset.ageGroup=this.value"><option value="">Youth or Adult?</option><option value="youth">Youth (£20)</option><option value="adult">Adult (£25)</option></select></div>
 <div class="shop-field"><label>Top size</label><select name="top_size" required><option value="">Choose size</option><option>XS Youth</option><option>S Youth</option><option>M Youth</option><option>L Youth</option><option>XL Youth</option><option>S Mens</option><option>M Mens</option><option>L Mens</option><option>XL Mens</option></select></div>
 <div style="display:none"><input name="hp_field" tabindex="-1" autocomplete="off"></div>
@@ -975,6 +993,7 @@ shop = f"""
 <div class="shop-field"><label>Initials</label><input name="player_initials" maxlength="4" placeholder="e.g. JG" required></div>
 </div>
 <div class="shop-field"><label>Colourway</label><select name="colourway" required><option value="">Choose colourway</option><option value="Pink / Black">Pink / Black</option><option value="Grey / Pink">Grey / Pink</option><option value="Black / White">Black / White</option></select></div>
+<p class="size-mini"><a href="#size-help" onclick="document.getElementById('size-help').open=true">Not sure on sizing? See the size chart</a></p>
 <div class="shop-field"><label>Age group</label><select name="age_group" required onchange="this.form.dataset.ageGroup=this.value"><option value="">Youth or Adult?</option><option value="youth">Youth (£35)</option><option value="adult">Adult (£40)</option></select></div>
 <div class="shop-field"><label>Jacket size</label><select name="jacket_size" required><option value="">Choose size</option><option>XS Youth</option><option>S Youth</option><option>M Youth</option><option>L Youth</option><option>XL Youth</option><option>S Mens</option><option>M Mens</option><option>L Mens</option><option>XL Mens</option></select></div>
 <div style="display:none"><input name="hp_field" tabindex="-1" autocomplete="off"></div>
