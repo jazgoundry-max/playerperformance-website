@@ -1000,6 +1000,35 @@ function swapImg(dot, imgId) {
   var imgPath = dot.dataset.imgs;
   document.getElementById(imgId).src = imgPath;
 }
+function showShopError(o) {
+  var sizes = [o.top_size, o.shorts_size, o.socks_size, o.zip_size, o.jacket_size].filter(Boolean).join(' / ');
+  var summary = 'Hi Jaz, my kit order on the website did not go through. ' + o.parent_name + ', player ' + o.player_name +
+    (o.player_initials ? ' (' + o.player_initials + ')' : '') + ': ' + o.order + ' (' + o.age_group + '), ' + o.colourway + (sizes ? ', sizes ' + sizes : '') + '.';
+  var old = document.getElementById('shop-error'); if (old) old.remove();
+  var box = document.createElement('div');
+  box.id = 'shop-error';
+  box.setAttribute('role', 'alertdialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-labelledby', 'shop-error-title');
+  box.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(11,11,13,.72);display:flex;align-items:center;justify-content:center;padding:20px';
+  box.innerHTML =
+    '<div style="background:#fff;color:#0B0B0D;max-width:440px;width:100%;border-radius:10px;overflow:hidden;font-family:Poppins,Arial,sans-serif;box-shadow:0 18px 40px rgba(0,0,0,.35)">' +
+      '<div style="background:#0B0B0D;padding:18px 22px;border-bottom:4px solid #FA0059">' +
+        '<p id="shop-error-title" style="margin:0;color:#fff;font-family:Anton,Impact,sans-serif;font-size:24px;text-transform:uppercase;letter-spacing:.01em">Order not received</p>' +
+      '</div>' +
+      '<div style="padding:20px 22px;font-size:15px;line-height:1.55">' +
+        '<p style="margin:0 0 12px">Sorry, something went wrong and your order details did not reach us.</p>' +
+        '<p style="margin:0 0 18px">Please message Jaz on <strong><a href="tel:07955722914" style="color:#0B0B0D">07955 722914</a></strong> with your order. If you have already paid, do not worry: just send the message and we will sort it.</p>' +
+        '<a id="shop-error-wa" target="_blank" rel="noopener" style="display:block;text-align:center;background:#E0004F;color:#fff;text-decoration:none;font-weight:600;text-transform:uppercase;letter-spacing:.05em;font-size:14px;padding:13px 16px;border-radius:6px;margin-bottom:10px">Message Jaz on WhatsApp</a>' +
+        '<a href="sms:07955722914" style="display:block;text-align:center;border:1px solid #E3E1DD;color:#0B0B0D;text-decoration:none;font-weight:600;font-size:14px;padding:12px 16px;border-radius:6px;margin-bottom:10px">Text 07955 722914</a>' +
+        '<button type="button" id="shop-error-close" style="display:block;width:100%;background:none;border:0;color:#5C5B63;font:inherit;font-size:14px;padding:10px;cursor:pointer">Close</button>' +
+      '</div>' +
+    '</div>';
+  document.body.appendChild(box);
+  document.getElementById('shop-error-wa').href = 'https://wa.me/447955722914?text=' + encodeURIComponent(summary);
+  var close = function () { box.remove(); };
+  document.getElementById('shop-error-close').addEventListener('click', close);
+  box.addEventListener('click', function (e) { if (e.target === box) close(); });
+  document.getElementById('shop-error-wa').focus();
+}
 (function () {
   var now = new Date(), d = now.getDate();
   var w = document.getElementById('shop-window');
@@ -1059,14 +1088,13 @@ function swapImg(dot, imgId) {
         body: JSON.stringify(data)
       })
       .then(function (r) {
+        if (!r.ok) throw new Error('save failed ' + r.status);
         ok.textContent = 'Order placed! Payment page opened.';
         ok.style.display = 'block';
         f.reset();
       })
       .catch(function () {
-        ok.textContent = 'Order placed! Payment page opened.';
-        ok.style.display = 'block';
-        f.reset();
+        showShopError(data);
       })
       .then(function () { btn.disabled = false; btn.textContent = 'Order & pay'; });
     });
