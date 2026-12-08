@@ -241,8 +241,9 @@ TT = {
  "Wednesday": [("4–5pm", "Minis ages 4 to 6", "", "full"), ("4:30–6pm", "U7s & U8s", "", "few"), ("5:30–7pm", "U9s & U10s", "", "few"), ("6:30–8pm", "U10s & U11s", "", "few"), ("7:30–9pm", "U12s & U13s", "", "few"), ("8:15–9:30pm", "U14+", "High level", "full")],
  "Thursday": [("4:30–6pm", "U9s & U10s", "", "full"), ("5:30–7pm", "U10s & U11s", "High level", "few"), ("6:30–8pm", "U11s & U12s", "High level", "full"), ("7:30–9pm", "U14+", "High level", "full")],
  "Friday": [("4:30–6pm", "U9s & U10s", "High level", "few"), ("5:30–7pm", "U9s & U10s", "High level", "full"), ("6:30–8pm", "All Girls U10s & U11s", "Girls only", "few"), ("7:30–9pm", "U14+", "High level", "full")],
+ "Sunday": [("10:30–11:30am", "U9s & U10s", "Football Foundations", "open")],
 }
-DAY_SUB = {"Monday": "Group development", "Tuesday": "Group development", "Wednesday": "Minis &amp; group development",
+DAY_SUB = {"Sunday": "Football Foundations", "Monday": "Group development", "Tuesday": "Group development", "Wednesday": "Minis &amp; group development",
            "Thursday": "Group development", "Friday": "Group development"}
 DAY_NOTE = {
  "Monday": ("1-2-1 sessions", "Ask us for available times"),
@@ -266,10 +267,12 @@ def status(s):
 def start_key(t):
     s = t.split("–")[0]
     hh, _, mm = s.partition(":")
-    h = int(hh)
-    if h < 12:
+    h = int("".join(ch for ch in hh if ch.isdigit()))
+    if "am" in t.lower():
+        h = 0 if h == 12 else h
+    elif h < 12:
         h += 12
-    return f"{h:02d}{int(mm or 0):02d}"
+    return f"{h:02d}{int("".join(ch for ch in mm if ch.isdigit()) or 0):02d}"
 
 
 def slot_rows(slots, where="", key=""):
@@ -288,7 +291,7 @@ def slot_rows(slots, where="", key=""):
     return out
 
 
-hq = '<div class="venue-head"><h3>PP HQ</h3><p>Springbank House, 2 Craster Street, Sutton-in-Ashfield NG17 5AG · Monday to Friday</p></div><div class="days">'
+hq = '<div class="venue-head"><h3>PP HQ</h3><p>Springbank House, 2 Craster Street, Sutton-in-Ashfield NG17 5AG · Monday to Friday and Sunday mornings</p></div><div class="days">'
 for d, slots in TT.items():
     note = DAY_NOTE.get(d)
     if note:
@@ -326,7 +329,7 @@ price_panels = "".join(
 
 groups = f"""
 <section class="page-hero"><div class="wrap"><p class="eyebrow">Group sessions</p><h1>Weekly group<br>development</h1>
-<p class="lead">Small groups by age and level, Monday to Friday at PP HQ. 60 and 90 minute sessions available. Indoor venue, so weather cancellations are never an issue.</p>
+<p class="lead">Small groups by age and level, Monday to Friday and Sunday mornings at PP HQ. 60 and 90 minute sessions available. Indoor venue, so weather cancellations are never an issue.</p>
 <a class="btn btn-pink arrow" href="#timetable">See the timetable </a></div></section>
 
 <section><div class="wrap">
