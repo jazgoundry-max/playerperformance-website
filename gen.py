@@ -245,13 +245,13 @@ TT = {
 DAY_SUB = {"Monday": "Group development", "Tuesday": "Group development", "Wednesday": "Minis &amp; group development",
            "Thursday": "Group development", "Friday": "Group development"}
 DAY_NOTE = {
- "Monday": ("1-2-1s with Coach Ty Short", "Ask us for available times"),
+ "Monday": ("1-2-1 sessions", "Ask us for available times"),
  "Tuesday": ("1-2-1s / small groups with Coach Jaz Goundry", "Ask us for available times"),
- "Wednesday": ("1-2-1s with Coach Ty Short", "Ask us for available times"),
+ "Wednesday": ("1-2-1 sessions", "Ask us for available times"),
  "Thursday": ("1-2-1s / small groups with Coach Jaz Goundry", "Ask us for available times"),
 }
 DEBDALE = [
- ("Groups with Coach Ty Short", [("6:30–7:30pm", "U8s & U9s", "Mixed", 2), ("7:30–8:30pm", "All Girls U12s & U13s", "Girls only", "full")]),
+ ("Debdale sessions", [("6:30–7:30pm", "U8s & U9s", "Mixed", 2), ("7:30–8:30pm", "All Girls U12s & U13s", "Girls only", "full")]),
  ("Goalkeeping with Coach Joe Marson", [("6:30–7:30pm", "U9s & U10s", "Goalkeepers", 2), ("7:30–8:30pm", "U11s, U12s & U13s", "Goalkeepers", "full")]),
 ]
 LABEL = {"full": "Full", "few": "1 space left", "open": "Spaces available"}
@@ -496,7 +496,6 @@ about = f"""
 <div class="grid g4">
   <div class="card"><h3>Jaz Goundry</h3></div>
   <div class="card"><h3>Tomo Usher</h3></div>
-  <div class="card"><h3>Ty Short</h3></div>
   <div class="card"><h3>Joe Marson</h3></div>
 </div></div></section>
 <section class="dark"><div class="wrap"><div style="max-width:760px">
