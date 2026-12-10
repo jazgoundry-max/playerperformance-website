@@ -1444,6 +1444,8 @@ ARTICLES = [
         "body": """
 <p>2026 has been a year of firsts for Player Performance &mdash; and none bigger than the launch of Player Performance FC, the grassroots girls team that has taken the Derbyshire Girls &amp; Ladies League by storm.</p>
 
+<img src="../img/ppfc-celebrating.jpg" alt="Player Performance FC U13s celebrating together on the pitch in their pink and black kit" style="width:100%;border-radius:10px;margin:24px 0;" loading="lazy">
+
 <p>Sitting top of the U13 Division 2 Autumn table with 25 points, a goal difference of +33 and not a single defeat all season, Matt and his coaching team have built something outstanding. 37 goals scored. Just 4 conceded. That is dominance.</p>
 
 <h2>The season so far</h2>
@@ -1455,6 +1457,8 @@ ARTICLES = [
 <p>A huge amount of credit goes to Matt and his coaching team, the people behind it all. Matt first linked up with Player Performance over the summer, travelling out to Barcelona to help coach at the Barcelona Girls Cup &mdash; one of Europe&rsquo;s biggest youth tournaments. He was a fantastic addition to the coaching team out there, and it was a no-brainer to bring him on board to lead the U13s girls when the opportunity came.</p>
 
 <p>Together, the coaching team have built something special &mdash; a squad with real fight, real quality, and a togetherness you can see from the touchline. The way they have developed these girls both individually and as a unit has been remarkable to watch.</p>
+
+<img src="../img/ppfc-player-of-match.jpg" alt="Four Player Performance FC players holding their Player of the Match trophies in pink and black PP kit" style="width:100%;border-radius:10px;margin:24px 0;" loading="lazy">
 
 <h2>Title decider: Saturday 19th December</h2>
 
