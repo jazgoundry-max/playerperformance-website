@@ -139,6 +139,37 @@ def page(file, title, desc, body, extra_head=""):
   }})();
 </script>
 {AVAIL_JS}
+<div class="pp-popup" id="pp-popup" hidden>
+  <div class="pp-popup-overlay" onclick="document.getElementById('pp-popup').hidden=true"></div>
+  <div class="pp-popup-box">
+    <button class="pp-popup-close" onclick="document.getElementById('pp-popup').hidden=true;try{{localStorage.setItem('pp_popup_seen','1')}}catch(e){{}}" aria-label="Close">&times;</button>
+    <p class="pp-popup-tag">FREE GUIDE</p>
+    <h3 class="pp-popup-title">Across the White Line</h3>
+    <p class="pp-popup-text">Does your child train brilliantly but freeze on match day? Our free 12-page mindset guide for players aged 10–16 shows you why, and what to do about it.</p>
+    <a class="btn btn-pink arrow" href="mindset.html#guide" onclick="try{{localStorage.setItem('pp_popup_seen','1')}}catch(e){{}}">Get the free guide </a>
+    <p class="pp-popup-sub">Takes 30 seconds. We send it straight to your inbox.</p>
+  </div>
+</div>
+<style>
+  .pp-popup {{ position:fixed; inset:0; z-index:9999; display:flex; align-items:center; justify-content:center; padding:20px; }}
+  .pp-popup[hidden] {{ display:none; }}
+  .pp-popup-overlay {{ position:absolute; inset:0; background:rgba(11,11,13,.6); }}
+  .pp-popup-box {{ position:relative; background:#fff; border-radius:14px; padding:36px 32px 28px; max-width:420px; width:100%; text-align:center; box-shadow:0 20px 60px rgba(0,0,0,.25); }}
+  .pp-popup-close {{ position:absolute; top:12px; right:16px; background:none; border:none; font-size:28px; cursor:pointer; color:#999; line-height:1; }}
+  .pp-popup-close:hover {{ color:#0B0B0D; }}
+  .pp-popup-tag {{ font-size:11px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:#FA0059; margin:0 0 8px; }}
+  .pp-popup-title {{ font-family:Anton,Impact,sans-serif; text-transform:uppercase; font-size:28px; margin:0 0 12px; color:#0B0B0D; }}
+  .pp-popup-text {{ font-size:15px; line-height:1.6; color:#5C5B63; margin:0 0 20px; }}
+  .pp-popup-sub {{ font-size:12px; color:#999; margin:12px 0 0; }}
+</style>
+<script>
+(function(){{
+  try {{ if (localStorage.getItem('pp_popup_seen')) return; }} catch(e){{}}
+  var p = document.getElementById('pp-popup');
+  if (!p || location.pathname.indexOf('mindset') > -1) return;
+  setTimeout(function(){{ p.hidden = false; try{{localStorage.setItem('pp_popup_seen','1')}}catch(e){{}} }}, 4000);
+}})();
+</script>
 </body>
 </html>
 """
