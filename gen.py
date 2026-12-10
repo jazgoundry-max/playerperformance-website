@@ -1251,7 +1251,7 @@ ARTICLES = [
 
 <h2>Looking ahead</h2>
 
-<p>The Barcelona Girls Cup is coming back in 2027, and this time we're taking an even bigger squad. Places are already fully booked, but you can <a href="contact.html">join the waiting list</a> in case anything opens up.</p>
+<p>The Barcelona Girls Cup is coming back in 2027, and this time we're taking an even bigger squad. Places are already fully booked, but you can <a href="../contact.html">join the waiting list</a> in case anything opens up.</p>
 
 <p>For every player who went, Barcelona wasn't just a tournament — it was proof of how far they've come. And we couldn't be prouder of them.</p>
 """,
@@ -1279,7 +1279,7 @@ ARTICLES = [
 
 <h2>What's next</h2>
 
-<p>International tournaments are a core part of what we do at Player Performance. In 2027, we're heading to Lisbon for a new trip to Benfica, one of Europe's most famous football clubs. That trip is already fully booked, but keep an eye on our <a href="tournaments.html">International page</a> for future opportunities.</p>
+<p>International tournaments are a core part of what we do at Player Performance. In 2027, we're heading to Lisbon for a new trip to Benfica, one of Europe's most famous football clubs. That trip is already fully booked, but keep an eye on our <a href="../tournaments.html">International page</a> for future opportunities.</p>
 """,
     },
     {
@@ -1310,7 +1310,7 @@ ARTICLES = [
 
 <h2>How to sign in</h2>
 
-<p>Every family has been sent a welcome email with their login details. If you haven't received yours, <a href="contact.html">get in touch</a> and we'll sort it out.</p>
+<p>Every family has been sent a welcome email with their login details. If you haven't received yours, <a href="../contact.html">get in touch</a> and we'll sort it out.</p>
 
 <p><a href="https://pp-portal.azurewebsites.net/signin" class="btn btn-pink arrow">Go to the parent portal</a></p>
 """,
@@ -1360,7 +1360,7 @@ ARTICLES = [
 
 <h2>Try the mindset score</h2>
 
-<p>Want to see where your child is at? Our free mindset workbook is available on our <a href="mindset.html">Mindset page</a> — ten quick questions that give you an instant score and a starting point for the conversation.</p>
+<p>Want to see where your child is at? Our free mindset workbook is available on our <a href="../mindset.html">Mindset page</a> — ten quick questions that give you an instant score and a starting point for the conversation.</p>
 """,
     },
     {
@@ -1406,7 +1406,7 @@ ARTICLES = [
 
 <p>We built Player Performance around all of these principles. Small groups, qualified coaches, indoor 4G training, a parent portal, monthly progress reports and a programme that develops the whole player — technical, tactical, physical and psychological.</p>
 
-<p>If you'd like to find out more, <a href="contact.html">get in touch</a> or <a href="group-sessions.html#timetable">check the timetable</a> for available sessions.</p>
+<p>If you'd like to find out more, <a href="../contact.html">get in touch</a> or <a href="../group-sessions.html#timetable">check the timetable</a> for available sessions.</p>
 """,
     },
     {
