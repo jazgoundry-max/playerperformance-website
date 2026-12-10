@@ -1436,6 +1436,64 @@ ARTICLES = [
 """,
     },
     {
+        "slug": "what-age-start-football-coaching",
+        "title": "What age should my child start football coaching?",
+        "date": "2026-12-08",
+        "tag": "Guide",
+        "excerpt": "One of the most common questions we hear from parents. The short answer: earlier than you might think.",
+        "body": """
+<p>A common question we hear from parents is: when should my child start football coaching? The short answer is: earlier than you might think.</p>
+
+<p>At Player Performance, we work with children from age 4 upwards. At that age, it&rsquo;s not about tactics or formations &mdash; it&rsquo;s about helping children enjoy playing football whilst learning fundamental skills.</p>
+
+<h2>The golden age of learning</h2>
+
+<p>Between 4 and 7, children are in what coaches call the &ldquo;golden age of learning.&rdquo; Their brains are wired to pick up new movement patterns fast. The earlier they start, the more natural those patterns become.</p>
+
+<p>By 8 or 9, children who&rsquo;ve had a couple of years of quality coaching already have a head start &mdash; not just technically, but in how they think about the game, how they move off the ball, and how they handle pressure.</p>
+
+<h2>Quality matters</h2>
+
+<p>The key word is quality. A good coaching environment at a young age builds habits that last. A poor one can put children off the game altogether.</p>
+
+<p>At Player Performance, our sessions are small groups, age-appropriate, and built around what each age group actually needs &mdash; not just letting them kick a ball around.</p>
+
+<h2>Don&rsquo;t wait</h2>
+
+<p>If your child is interested in football, don&rsquo;t wait. The best time to start is now. Have a look at our <a href="../group-sessions.html">group sessions</a> to find the right fit, or <a href="../contact.html">get in touch</a> and we&rsquo;ll point you in the right direction.</p>
+""",
+    },
+    {
+        "slug": "why-small-group-coaching-beats-big-squads",
+        "title": "Why small group coaching beats big squads",
+        "date": "2026-12-06",
+        "tag": "Coaching",
+        "excerpt": "If your child is standing in line more than they're touching the ball, something needs to change. Here's why small groups make all the difference.",
+        "body": """
+<p>If you&rsquo;ve ever watched your child at a football session with 25 or 30 other kids, you&rsquo;ll know the problem. They touch the ball five times in an hour. They stand in line waiting for a turn. They don&rsquo;t get noticed.</p>
+
+<p>At Player Performance, we coach in small groups &mdash; deliberately. Here&rsquo;s why it makes a difference.</p>
+
+<h2>More touches, more learning</h2>
+
+<p>In a group of 8 to 10, every child is involved constantly. They&rsquo;re making decisions, receiving the ball, being corrected and encouraged in real time. In a group of 30, they&rsquo;re waiting.</p>
+
+<h2>Coaches can actually coach</h2>
+
+<p>In a small group, the coach sees everything. They can correct a first touch, adjust body shape, praise a good decision &mdash; in the moment, not after the session when the child has already forgotten.</p>
+
+<h2>Confidence grows faster</h2>
+
+<p>Children who get regular, specific feedback improve faster and feel more confident. They&rsquo;re not anonymous in a crowd &mdash; they&rsquo;re seen, known and developed.</p>
+
+<h2>It&rsquo;s not just about football</h2>
+
+<p>Small groups build communication, leadership and resilience. Children learn to be vocal, to take responsibility, and to push each other.</p>
+
+<p>Big squads have their place. But if your child wants to actually improve &mdash; to get better technically, tactically and mentally &mdash; small group coaching is where it happens. Check out our <a href="../group-sessions.html">group sessions</a> to see how we do it.</p>
+""",
+    },
+    {
         "slug": "pp-fc-u13s-season-to-remember",
         "title": "Player Performance FC U13s: A season to remember",
         "date": "2026-12-10",
