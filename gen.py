@@ -17,7 +17,7 @@ SOCIALS = [("Facebook", FACEBOOK, '<svg viewBox="0 0 24 24" aria-hidden="true"><
 SOCIAL_ICONS = "".join(f'<a href="{u}" target="_blank" rel="noopener" aria-label="Player Performance on {n}">{svg}</a>' for n, u, svg in SOCIALS)
 
 NAV = [("index.html", "Home"), ("group-sessions.html", "Group sessions"), ("1-2-1.html", "1-2-1 coaching"),
-       ("goalkeeping.html", "Goalkeeping"), ("camps.html", "Camps"), ("tournaments.html", "International"), ("mindset.html", "Mindset"), ("shop.html", "Club shop"), ("about.html", "About"), ("careers.html", "Careers"), ("reviews.html", "Reviews"), ("faqs.html", "FAQs"),
+       ("goalkeeping.html", "Goalkeeping"), ("camps.html", "Camps"), ("tournaments.html", "International"), ("mindset.html", "Mindset"), ("shop.html", "Club shop"), ("news.html", "News"), ("about.html", "About"), ("careers.html", "Careers"), ("reviews.html", "Reviews"), ("faqs.html", "FAQs"),
        ("contact.html", "Contact")]
 
 
@@ -1158,6 +1158,383 @@ page("shop.html", "Club Shop | Player Performance", "Official Player Performance
      shop + SHOP_JS, SHOP_CSS)
 
 
+# ---------------------------------------------------------------- News / Articles
+ARTICLES_CSS = """<style>
+  .article-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(320px, 1fr)); gap:24px; }
+  .article-card { background:var(--white); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; text-decoration:none; color:inherit; display:flex; flex-direction:column; transition:transform .15s, box-shadow .15s; }
+  .article-card:hover { transform:translateY(-3px); box-shadow:0 14px 30px rgba(11,11,13,.08); }
+  .article-card-body { padding:24px; display:flex; flex-direction:column; gap:8px; flex:1; }
+  .article-card h3 { font-family:Anton,Impact,sans-serif; text-transform:uppercase; font-size:20px; letter-spacing:.01em; margin:0; }
+  .article-card .meta { font-size:13px; color:var(--muted); }
+  .article-card .excerpt { font-size:14px; color:var(--muted); line-height:1.6; margin:0; flex:1; }
+  .article-card .read-more { font-size:14px; font-weight:600; color:var(--pink); margin-top:auto; }
+  .article-tag { display:inline-block; font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; padding:4px 10px; border-radius:20px; background:var(--pink); color:#fff; }
+  .article-tag.green { background:#1b5e20; }
+  .article-tag.blue { background:#1565c0; }
+  .article-tag.purple { background:#6a1b9a; }
+  .article-body { max-width:760px; margin:0 auto; }
+  .article-body h2 { font-family:Anton,Impact,sans-serif; text-transform:uppercase; font-size:26px; margin:40px 0 16px; }
+  .article-body h3 { font-size:18px; font-weight:700; margin:32px 0 12px; }
+  .article-body p { font-size:16px; line-height:1.75; color:var(--muted); margin:0 0 20px; }
+  .article-body ul, .article-body ol { color:var(--muted); font-size:16px; line-height:1.75; margin:0 0 20px; padding-left:24px; }
+  .article-body li { margin-bottom:8px; }
+  .article-body blockquote { border-left:4px solid var(--pink); margin:28px 0; padding:16px 24px; background:rgba(250,0,89,.04); border-radius:0 8px 8px 0; }
+  .article-body blockquote p { margin:0; font-style:italic; color:var(--ink); }
+  .article-back { display:inline-flex; align-items:center; gap:6px; font-size:14px; font-weight:600; color:var(--pink); text-decoration:none; margin-bottom:24px; }
+  .article-back:hover { text-decoration:underline; }
+  .article-share { display:flex; gap:12px; margin-top:40px; padding-top:24px; border-top:1px solid var(--line); }
+  .article-share a { font-size:14px; font-weight:600; color:var(--pink); text-decoration:none; }
+  .article-share a:hover { text-decoration:underline; }
+</style>"""
+
+TAG_COLOURS = {"News": "", "Coaching": "green", "Mindset": "purple", "Guide": "blue"}
+
+ARTICLES = [
+    {
+        "slug": "barcelona-girls-cup-2026",
+        "title": "Barcelona Girls Cup 2026: Our girls take on Europe",
+        "date": "2026-07-15",
+        "tag": "News",
+        "excerpt": "Our girls travelled to Barcelona to compete in one of Europe's biggest youth girls football tournaments. Here's how they got on.",
+        "body": """
+<p>In the summer of 2026, Player Performance took a squad of girls to Barcelona for the Barcelona Girls Cup, one of Europe's most prestigious youth girls football tournaments.</p>
+
+<p>For many of the girls, it was their first time representing PP abroad, and the experience was something none of them will forget.</p>
+
+<h2>The tournament</h2>
+
+<p>The Barcelona Girls Cup brings together teams from across Europe and beyond. Our girls were up against squads from Spain, France, Germany and Scandinavia, each with different styles of play and levels of intensity.</p>
+
+<p>What stood out most wasn't just the football — it was how our players adapted. They were organised, they competed, and they showed exactly what PP coaching is about: detail, intensity and results.</p>
+
+<h2>What the girls gained</h2>
+
+<p>International tournaments give young players something you can't replicate in weekly sessions:</p>
+
+<ul>
+<li><strong>Playing against unfamiliar styles</strong> — different formations, different speeds, different approaches to the game</li>
+<li><strong>Performing under pressure</strong> — representing your club in front of new crowds in a new country</li>
+<li><strong>Independence and teamwork</strong> — being away from home, relying on each other, growing up together</li>
+<li><strong>Memories that last</strong> — these are the experiences that make young players fall in love with the game</li>
+</ul>
+
+<h2>Looking ahead</h2>
+
+<p>The Barcelona Girls Cup is coming back in 2027, and this time we're taking an even bigger squad. Places are already fully booked, but you can <a href="contact.html">join the waiting list</a> in case anything opens up.</p>
+
+<p>For every player who went, Barcelona wasn't just a tournament — it was proof of how far they've come. And we couldn't be prouder of them.</p>
+""",
+    },
+    {
+        "slug": "paris-international-tournament-2026",
+        "title": "Paris International Tournament 2026: PP on tour",
+        "date": "2026-06-20",
+        "tag": "News",
+        "excerpt": "Player Performance took boys' and girls' teams to the Paris International Tournament. Medals, memories and a whole lot of football.",
+        "body": """
+<p>Player Performance headed to Paris in the summer of 2026 for the Paris International Tournament, taking both boys' and girls' teams to compete against clubs from across Europe.</p>
+
+<p>It was our biggest international trip yet, and the players delivered.</p>
+
+<h2>The experience</h2>
+
+<p>Paris was about more than the matches. The players trained together, explored together and competed together — and you could see the bonds getting stronger with every game.</p>
+
+<p>Playing against international opposition tests everything: your technique under pressure, your ability to adapt, your mental toughness when things aren't going your way. Our players handled it all.</p>
+
+<h2>Results</h2>
+
+<p>Both teams came home with medals and, more importantly, with the kind of experience that changes how a young player sees the game. When you've competed in Paris, your local league feels that bit more manageable.</p>
+
+<h2>What's next</h2>
+
+<p>International tournaments are a core part of what we do at Player Performance. In 2027, we're heading to Lisbon for a new trip to Benfica, one of Europe's most famous football clubs. That trip is already fully booked, but keep an eye on our <a href="tournaments.html">International page</a> for future opportunities.</p>
+""",
+    },
+    {
+        "slug": "parent-portal-launch",
+        "title": "Our new parent portal is live",
+        "date": "2026-11-29",
+        "tag": "News",
+        "excerpt": "Everything in one place: bookings, attendance, progress reports and spare spaces. The Player Performance parent portal is now live for all families.",
+        "body": """
+<p>We've launched the Player Performance parent portal — a dedicated space for PP families to manage everything in one place.</p>
+
+<p>Every family now has their own login, and it's already being used by over 160 families across all our sessions.</p>
+
+<h2>What you can do in the portal</h2>
+
+<ul>
+<li><strong>Mark attendance</strong> — tell us if your child is coming to their session, in one tap</li>
+<li><strong>See your bookings</strong> — all your child's sessions in one place</li>
+<li><strong>Spare spaces</strong> — when someone can't make a session, the space is offered to other PP families first at a reduced one-off price</li>
+<li><strong>Progress reports</strong> — monthly reports from your child's coaches on how they're developing</li>
+</ul>
+
+<h2>Why we built it</h2>
+
+<p>As Player Performance has grown to over 250 children attending every week, we needed a better way to keep families connected to what's happening. WhatsApp messages and word of mouth only go so far.</p>
+
+<p>The portal means every parent has the same access to information, whether your child has been with us for two years or two weeks.</p>
+
+<h2>How to sign in</h2>
+
+<p>Every family has been sent a welcome email with their login details. If you haven't received yours, <a href="contact.html">get in touch</a> and we'll sort it out.</p>
+
+<p><a href="https://pp-portal.azurewebsites.net/signin" class="btn btn-pink arrow">Go to the parent portal</a></p>
+""",
+    },
+    {
+        "slug": "why-mindset-matters-youth-football",
+        "title": "Why mindset matters in youth football",
+        "date": "2026-12-10",
+        "tag": "Mindset",
+        "excerpt": "Football isn't just physical. How your child thinks on the pitch affects everything — their confidence, their decisions and their enjoyment of the game.",
+        "body": """
+<p>Ask most parents what their child needs to improve at football and you'll hear the same things: first touch, passing, shooting. And those are important — we work on them every session.</p>
+
+<p>But there's something else that affects every single one of those skills, and it's the one thing most coaching programmes ignore: <strong>mindset</strong>.</p>
+
+<h2>What do we mean by mindset?</h2>
+
+<p>Mindset is how your child thinks and feels when they're playing football. It's what happens in their head when they miss a chance, when they're losing, when the other team is bigger or faster, or when the coach puts them in a position they're not used to.</p>
+
+<p>A player with a strong mindset bounces back from mistakes. They stay focused when things go wrong. They make better decisions because they're not overthinking or panicking.</p>
+
+<p>A player without it? They go quiet. They hide from the ball. They give up when things get hard. And all the technical ability in the world doesn't help if your head isn't in the game.</p>
+
+<h2>Why we coach it at Player Performance</h2>
+
+<p>At Player Performance, mindset isn't an afterthought — it's one of the four pillars of everything we do, alongside technical, tactical and physical development.</p>
+
+<p>We've built a dedicated mindset programme that helps young players understand how they think on the pitch. It includes:</p>
+
+<ul>
+<li><strong>The PP Mindset Score</strong> — a simple traffic-light assessment that helps players and parents see where they are mentally</li>
+<li><strong>Practical tools</strong> — not just theory, but things players can actually use before, during and after a game</li>
+<li><strong>Ongoing support</strong> — mindset isn't a one-off workshop, it's something we build into coaching every week</li>
+</ul>
+
+<h2>What parents can do</h2>
+
+<p>The biggest thing parents can do is change how they talk about football at home. Instead of "Did you win?" try:</p>
+
+<ul>
+<li>"Did you enjoy it?"</li>
+<li>"What did you try today that was new?"</li>
+<li>"What's one thing you did well?"</li>
+</ul>
+
+<p>These small shifts help your child see football as something they're developing at, not something they're being judged on. That's where real confidence comes from.</p>
+
+<h2>Try the mindset score</h2>
+
+<p>Want to see where your child is at? Our free mindset workbook is available on our <a href="mindset.html">Mindset page</a> — ten quick questions that give you an instant score and a starting point for the conversation.</p>
+""",
+    },
+    {
+        "slug": "what-to-look-for-football-coaching",
+        "title": "What to look for in youth football coaching",
+        "date": "2026-12-08",
+        "tag": "Guide",
+        "excerpt": "Not all football coaching is the same. Here's what to look for when choosing where your child trains — and what questions to ask.",
+        "body": """
+<p>There are more options than ever for youth football coaching. After-school clubs, grassroots teams, private academies, holiday camps — it can be hard to know what's actually good and what's just well-marketed.</p>
+
+<p>As coaches who run sessions every day of the week, here's what we think matters most.</p>
+
+<h2>Small group sizes</h2>
+
+<p>This is the single biggest factor. If your child is in a group of 30, they're not getting coached — they're being supervised. Look for sessions where the coach can actually see your child, correct their technique and give them individual feedback.</p>
+
+<p>At Player Performance, we cap our groups at 10 players. That means every child gets attention in every session.</p>
+
+<h2>Qualified, DBS-checked coaches</h2>
+
+<p>It sounds obvious, but always ask. Every coach working with your child should hold at minimum an FA Level 2 or UEFA C qualification, have an enhanced DBS check and a first aid certificate. These aren't optional extras — they're the baseline.</p>
+
+<h2>Structure and progression</h2>
+
+<p>Good coaching isn't just turning up and playing games. Look for a programme that has a plan: sessions built around specific skills, grouped by age and ability, with a clear sense of what your child is working towards.</p>
+
+<p>Ask: "What will my child be working on this term?" If the coach can't answer that, it's a red flag.</p>
+
+<h2>All-weather facilities</h2>
+
+<p>Sessions cancelled because of rain are sessions your child misses. Indoor or covered facilities mean training goes ahead every week, all year round. Consistency is how children improve.</p>
+
+<h2>Communication with parents</h2>
+
+<p>You should know what's happening. Good programmes keep parents in the loop — whether that's through an app, a portal, regular updates or progress reports. If you're dropping your child off and picking them up with no idea what happened in between, that's a gap.</p>
+
+<h2>The right environment</h2>
+
+<p>Watch a session before you commit. Is it intense but positive? Are the coaches encouraging? Are the children engaged and challenged, or standing around waiting for a turn? The best coaching pushes players out of their comfort zone in a way that makes them want to come back.</p>
+
+<h2>What we do at Player Performance</h2>
+
+<p>We built Player Performance around all of these principles. Small groups, qualified coaches, indoor 4G training, a parent portal, monthly progress reports and a programme that develops the whole player — technical, tactical, physical and psychological.</p>
+
+<p>If you'd like to find out more, <a href="contact.html">get in touch</a> or <a href="group-sessions.html#timetable">check the timetable</a> for available sessions.</p>
+""",
+    },
+    {
+        "slug": "discover-ashfield-best-start-up-2026",
+        "title": "Player Performance wins Best Start Up at Discover Ashfield Awards",
+        "date": "2026-10-15",
+        "tag": "News",
+        "excerpt": "We're proud to announce that Player Performance has won Best Start Up at the 2026 Discover Ashfield Awards.",
+        "body": """
+<p>Player Performance has been named Best Start Up at the 2026 Discover Ashfield Awards.</p>
+
+<p>The Discover Ashfield Awards recognise local businesses making a difference in the Ashfield area, and winning Best Start Up means a lot to us — because everything we've built has been built right here.</p>
+
+<h2>From one session to 250+ players</h2>
+
+<p>Player Performance started with a simple idea: give young players in Sutton-in-Ashfield the kind of detailed, high-intensity coaching that actually makes them better.</p>
+
+<p>What started as a handful of sessions has grown into a full programme running Monday to Friday, with over 250 children attending every week. We've got our own indoor 4G facility at PP HQ, a team of qualified coaches, and international tournament trips to Barcelona and Paris.</p>
+
+<h2>What this means</h2>
+
+<p>Winning this award isn't about the trophy — it's recognition that what we're doing matters. Every session, every player, every parent who trusts us with their child's development has been part of getting us here.</p>
+
+<p>We're not stopping. Player Performance is growing, and the best is still to come.</p>
+
+<p>Thank you to Discover Ashfield for the recognition, and to every PP family for being part of it.</p>
+""",
+    },
+]
+
+# Sort articles newest first
+ARTICLES.sort(key=lambda a: a["date"], reverse=True)
+
+
+def article_card(a):
+    tag_cls = TAG_COLOURS.get(a["tag"], "")
+    tag_html = f'<span class="article-tag{" " + tag_cls if tag_cls else ""}">{a["tag"]}</span>'
+    # Format date nicely
+    from datetime import datetime
+    dt = datetime.strptime(a["date"], "%Y-%m-%d")
+    nice_date = dt.strftime("%-d %B %Y")
+    return f'''<a class="article-card" href="news/{a["slug"]}.html">
+<div class="article-card-body">
+{tag_html}
+<h3>{a["title"]}</h3>
+<p class="meta">{nice_date}</p>
+<p class="excerpt">{a["excerpt"]}</p>
+<span class="read-more">Read article →</span>
+</div></a>'''
+
+
+# News listing page
+news_cards = "\n".join(article_card(a) for a in ARTICLES)
+news_page = f"""
+<section class="page-hero"><div class="wrap"><p class="eyebrow">Player Performance</p><h1>News &amp;<br>articles</h1>
+<p class="lead">Tournament reports, coaching guides, mindset tips and updates from Player Performance.</p></div></section>
+
+<section class="white"><div class="wrap">
+<div class="article-grid">
+{news_cards}
+</div>
+</div></section>
+{cta_band()}
+"""
+page("news.html", "News & articles | Player Performance",
+     "News, coaching guides and updates from Player Performance — youth football development in Sutton-in-Ashfield.",
+     news_page, ARTICLES_CSS)
+
+
+# Individual article pages
+import os
+news_dir = OUT / "news"
+news_dir.mkdir(parents=True, exist_ok=True)
+
+for a in ARTICLES:
+    from datetime import datetime
+    dt = datetime.strptime(a["date"], "%Y-%m-%d")
+    nice_date = dt.strftime("%-d %B %Y")
+    tag_cls = TAG_COLOURS.get(a["tag"], "")
+    tag_html = f'<span class="article-tag{" " + tag_cls if tag_cls else ""}">{a["tag"]}</span>'
+
+    article_body = f"""
+<section class="white" style="padding-top:48px;padding-bottom:64px"><div class="wrap">
+<div class="article-body">
+<a class="article-back" href="../news.html">← Back to all articles</a>
+{tag_html}
+<h1 style="font-family:Anton,Impact,sans-serif;text-transform:uppercase;font-size:clamp(28px,4vw,42px);margin:12px 0 8px;">{a["title"]}</h1>
+<p class="meta" style="font-size:14px;color:var(--muted);margin:0 0 32px;">{nice_date}</p>
+{a["body"]}
+<div class="article-share">
+<span style="font-size:14px;color:var(--muted);">Share:</span>
+<a href="https://www.facebook.com/sharer/sharer.php?u={SITE}/news/{a["slug"]}.html" target="_blank" rel="noopener">Facebook</a>
+<a href="https://twitter.com/intent/tweet?url={SITE}/news/{a["slug"]}.html&text={html.escape(a["title"])}" target="_blank" rel="noopener">X</a>
+<a href="https://wa.me/?text={html.escape(a["title"])}%20{SITE}/news/{a["slug"]}.html" target="_blank" rel="noopener">WhatsApp</a>
+</div>
+</div>
+</div></section>
+{cta_band()}
+"""
+    # Article pages need ../ paths for assets
+    article_html = page.__code__  # We need to call page() but with adjusted paths
+    # Actually, let's write article pages directly with the template
+    nav_html = "".join(f'<a href="../{f}">{n}</a>' for f, n in NAV)
+    foot_links = "".join(f'<a href="../{f}">{n}</a>' for f, n in NAV[1:4])
+    article_doc = f"""<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{html.escape(a["title"])} | Player Performance</title>
+<meta name="description" content="{html.escape(a["excerpt"])}">
+<link rel="canonical" href="{SITE}/news/{a["slug"]}.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Player Performance">
+<meta property="og:title" content="{html.escape(a["title"])}">
+<meta property="og:description" content="{html.escape(a["excerpt"])}">
+<meta property="og:url" content="{SITE}/news/{a["slug"]}.html">
+<meta property="og:image" content="{SITE}/hero-player.jpg">
+<meta name="theme-color" content="#0B0B0D">
+{ARTICLES_CSS}
+<link rel="icon" href="../icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css?v={STYLE_V}">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="topbar"><div class="wrap"><span>Youth football development · Ages 4–16 · Sutton-in-Ashfield</span><span class="topbar-right"><span class="socials">{SOCIAL_ICONS}</span><a class="hide-sm" href="{SIGNIN}">Parent portal login</a></span></div></div>
+<header class="header" id="top"><div class="wrap">
+  <a class="logo" href="../index.html" aria-label="Player Performance home"><img src="../logo-white.png" alt="Player Performance"></a>
+  <button class="menu-btn" aria-expanded="false" aria-controls="site-nav">Menu</button>
+  <nav class="nav" id="site-nav" aria-label="Main">{nav_html}</nav>
+  <div class="actions"><a class="btn btn-ghost btn-sm" href="{SIGNIN}">Portal login</a><a class="btn btn-pink btn-sm" href="../group-sessions.html#timetable">Book a session</a></div>
+</div></header>
+<main id="main">
+{article_body}
+</main>
+<footer class="footer"><div class="wrap">
+  <div class="cols">
+    <div><a class="logo" href="../index.html"><img src="../logo-white.png" alt="Player Performance"></a><p>Built for players who want more. Football development for 4 to 16 year olds at PP HQ, Sutton-in-Ashfield.</p></div>
+    <div><h4>Coaching</h4>{foot_links}<a href="{PORTAL}/parent/spaces">Spare spaces this week</a></div>
+    <div><h4>Parents</h4><a href="{SIGNIN}">Portal login</a><a href="../reviews.html">Parent reviews</a><a href="../faqs.html">FAQs</a><a href="../contact.html">Contact us</a></div>
+    <div><h4>Find us</h4><p>PP HQ, Units 2 &amp; 3, Springbank House,<br>2 Craster Street, Sutton-in-Ashfield NG17 5AG</p><a href="mailto:{EMAIL}">{EMAIL}</a><a href="{INSTA}">Instagram @playerperformanceuk</a></div>
+  </div>
+  <div class="legal"><span>© 2026 Player Performance</span><span><a href="../contact.html" style="display:inline">Privacy</a> · <a href="../contact.html" style="display:inline">Terms</a></span></div>
+</div></footer>
+<dialog class="lightbox" aria-label="Photo"><img alt=""><button type="button" class="lb-close" aria-label="Close">Close</button></dialog>
+<script>
+  (function () {{
+    var h = document.querySelector('.header'), b = document.querySelector('.menu-btn');
+    if (b) b.addEventListener('click', function () {{ var o = h.classList.toggle('open'); b.setAttribute('aria-expanded', o ? 'true' : 'false'); b.textContent = o ? 'Close' : 'Menu'; }});
+  }})();
+</script>
+</body>
+</html>
+"""
+    (news_dir / f"{a['slug']}.html").write_text(article_doc, encoding="utf-8")
+
+
 # ---------------------------------------------------------------- Google: old Square links, sitemap, robots
 OLD_LINKS = """
 <script>
@@ -1182,7 +1559,7 @@ notfound = f"""
 """
 page("404.html", "Page moved | Player Performance", "Player Performance has a new website.", notfound,
      extra_head='\n<base href="/">\n<meta name="robots" content="noindex">' + OLD_LINKS)
-pages = [f for f, _ in NAV]
+pages = [f for f, _ in NAV] + [f"news/{a['slug']}.html" for a in ARTICLES]
 (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
     f'  <url><loc>{SITE}/{"" if f == "index.html" else f}</loc></url>\n' for f in pages) + '</urlset>\n', encoding="utf-8")
 (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
