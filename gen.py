@@ -1435,6 +1435,36 @@ ARTICLES = [
 <p>Thank you to Discover Ashfield for the recognition, and to every PP family for being part of it.</p>
 """,
     },
+    {
+        "slug": "pp-fc-u13s-season-to-remember",
+        "title": "Player Performance FC U13s: A season to remember",
+        "date": "2026-12-10",
+        "tag": "News",
+        "excerpt": "Top of the league, unbeaten all season, and a chance to win the title on Saturday. Matt and his coaching team have built something special with our U13 girls.",
+        "body": """
+<p>2026 has been a year of firsts for Player Performance &mdash; and none bigger than the launch of Player Performance FC, the grassroots girls team that has taken the Derbyshire Girls &amp; Ladies League by storm.</p>
+
+<p>Sitting top of the U13 Division 2 Autumn table with 25 points, a goal difference of +33 and not a single defeat all season, Matt and his coaching team have built something outstanding. 37 goals scored. Just 4 conceded. That is dominance.</p>
+
+<h2>The season so far</h2>
+
+<p>The stats tell a story, but the journey has been even better. September saw the girls hit the ground running &mdash; unbeaten from the very first whistle. October brought even more: every single game, a win. Every away trip, three points in the bag. This team does not just turn up &mdash; they deliver, week in, week out, home or away.</p>
+
+<h2>Matt and the coaching team</h2>
+
+<p>A huge amount of credit goes to Matt and his coaching team, the people behind it all. Matt first linked up with Player Performance over the summer, travelling out to Barcelona to help coach at the Barcelona Girls Cup &mdash; one of Europe&rsquo;s biggest youth tournaments. He was a fantastic addition to the coaching team out there, and it was a no-brainer to bring him on board to lead the U13s girls when the opportunity came.</p>
+
+<p>Together, the coaching team have built something special &mdash; a squad with real fight, real quality, and a togetherness you can see from the touchline. The way they have developed these girls both individually and as a unit has been remarkable to watch.</p>
+
+<h2>Title decider: Saturday 19th December</h2>
+
+<p>Now it all comes down to one game. <strong>Saturday 19th December, Player Performance FC U13s face Woodlands Women U13 Warriors &mdash; and a draw or a win seals the league title.</strong> One result. A whole season&rsquo;s work on the line.</p>
+
+<p>From coaching sessions at PP HQ to a potential league title in their very first season &mdash; this is what Player Performance is all about. Hard work pays off.</p>
+
+<p>Get down and support the girls if you can. Let&rsquo;s bring it home.</p>
+""",
+    },
 ]
 
 # Sort articles newest first
