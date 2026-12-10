@@ -1251,7 +1251,7 @@ ARTICLES = [
 
 <h2>Looking ahead</h2>
 
-<p>The Barcelona Girls Cup is coming back in 2027, and this time we're taking an even bigger squad. Places are already fully booked, but you can <a href="../contact.html">join the waiting list</a> in case anything opens up.</p>
+<p>The Barcelona Girls Cup is coming back in 2027, and this time we're taking an even bigger squad. Tournament trips are invite-only for our players &mdash; just one of the perks of being part of the Player Performance family.</p>
 
 <p>For every player who went, Barcelona wasn't just a tournament — it was proof of how far they've come. And we couldn't be prouder of them.</p>
 """,
@@ -1279,7 +1279,7 @@ ARTICLES = [
 
 <h2>What's next</h2>
 
-<p>International tournaments are a core part of what we do at Player Performance. In 2027, we're heading to Lisbon for a new trip to Benfica, one of Europe's most famous football clubs. That trip is already fully booked, but keep an eye on our <a href="../tournaments.html">International page</a> for future opportunities.</p>
+<p>International tournaments are a core part of what we do at Player Performance. In 2027, we're heading to Lisbon for a new trip to Benfica, one of Europe's most famous football clubs. Tournament trips are invite-only for our players &mdash; check out our <a href="../tournaments.html">International page</a> for more on what's coming.</p>
 """,
     },
     {
